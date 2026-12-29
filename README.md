@@ -7,7 +7,7 @@
 | **Metode** | Individual, hands-on di laptop masing-masing |
 | **Status** | Wajib - prasyarat untuk seluruh assignment berikutnya |
 
-> *"Dashboard menunjukkan angka. Angka bukan insight. Insight adalah apa yang Anda buktikan."*
+> *"Angka bukan insight. Insight adalah apa yang Anda buktikan."*
 
 ---
 
@@ -21,13 +21,13 @@ Outbound HTTPS (TCP 443) ke IP publik asing, berulang secara periodik, ukuran pa
 **Anomali 2** - VM `batch-worker-07` (`10.20.30.12`):
 Outbound traffic periodik setiap 30 detik ke IP internal monitoring. Alert engine memberikan **severity yang sama** pada kedua anomali, karena keduanya terdeteksi sebagai *"periodic outbound connection"*.
 
-Laporan NOC berhenti di situ: *"Jam XXX ada traffic sebesar XXX MBps dari interface A ke interface B."*
+Laporan NOC: *"Jam XXX ada traffic sebesar XXX MBps dari interface A ke interface B."*
 
-**Itu bukan analisis, tetapi hanya pembacaan dashboard. Tugas Anda adalah mengisinya.**
+**Itu bukan analisis, tetapi hanya pembacaan dashboard. Tugas Anda adalah membuktikannya.**
 
 Manajemen akan memberikan tiga pertanyaan:
-1. Apakah ini insiden keamanan?
-2. Ini terkait apa?
+1. Ini terkait apa?
+2. Bagaimana hal ini bisa terjadi?
 3. Apa yang harus kita lakukan sekarang?
 
 ---
@@ -36,9 +36,9 @@ Manajemen akan memberikan tiga pertanyaan:
 
 Setelah menyelesaikan assignment ini, Anda mampu:
 
-1. **Mengubah alert menjadi hipotesis** - bukan narasi ulang dashboard
+1. **Menganalisis alert menjadi hipotesis** - bukan narasi ulang dashboard
 2. **Menganalisis traffic secara kuantitatif** - inter-arrival time, jitter, pola payload, arus data
-3. **Memvalidasi hipotesis dengan bukti** - termasuk memverifikasi dugaan TOR terhadap sumber primer
+3. **Memvalidasi hipotesis dengan bukti** - termasuk memverifikasi setiap dugaan terhadap sumber primer
 4. **Membedakan beaconing C2 dari traffic periodik benign** - dan menjelaskan *kenapa* dengan angka
 5. **Menerjemahkan temuan menjadi deteksi dan rekomendasi tindakan selanjutnya** - rule, containment, komunikasi ke manajemen
 
@@ -46,9 +46,7 @@ Semua orang mengerjakan hal yang sama, dengan parameter berbeda, dengan pcap yan
 
 ---
 
-## Persyaratan Setup (Wajib, Bangun Sendiri Dari Nol)
-
-**Setup sendiri di laptop Anda.**
+## Persyaratan Setup (Wajib, Setup Sendiri Dari Nol)
 
 ### Spesifikasi minimum
 - Laptop dengan minimum **4GB RAM** dan **20GB disk kosong**
@@ -60,7 +58,7 @@ Semua orang mengerjakan hal yang sama, dengan parameter berbeda, dengan pcap yan
 wireshark  tshark  zeek  suricata  tcpdump  python3  jq  curl  whois  dig
 ```
 
-> ⚠️ **Bukti setup adalah bagian dari penilaian.** Saat awal pengerjaan, jalankan di VM Anda dan simpan outputnya:
+> **Bukti setup adalah bagian dari penilaian.** Saat awal pengerjaan, jalankan di VM Anda dan simpan outputnya:
 > ```bash
 > hostname && date -Is && tshark --version | head -1 && zeek --version && suricata --build-info | head -3
 > ```
@@ -69,7 +67,7 @@ wireshark  tshark  zeek  suricata  tcpdump  python3  jq  curl  whois  dig
 ### Referensi yang boleh dipakai
 - Dokumentasi resmi tools (Zeek docs, Suricata docs, tshark man page)
 - RFC, Tor Project docs, write-up teknikal publik
-- **AI boleh dipakai sebagai alat bantu eksplorasi. Tapi setiap perintah, script, dan kesimpulan harus Anda bisa jelaskan dan reproduksi sendiri - karena Anda akan di-viva.**
+- **AI boleh digunakan sebagai alat bantu eksplorasi. Tapi setiap perintah, script, dan kesimpulan harus Anda bisa jelaskan dan reproduksi sendiri - karena Anda akan di-viva.**
 
 ---
 
